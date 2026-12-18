@@ -1,0 +1,14 @@
+[project]
+allow_origins = ["http://127.0.0.1:8765", "http://localhost:8765"]
+[features]
+unsafe_allow_html = false
+edit_message = false
+[features.spontaneous_file_upload]
+enabled = false
+[UI]
+name = "Dialectic"
+default_sidebar_state = "closed"
+layout = "wide"
+cot = "hidden"
+[meta]
+generated_by = "2.12.0"

@@ -1,0 +1,11 @@
+{
+  "name": "dialectic-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local debate workspace for product decisions",
+  "engines": { "node": ">=22.19.0" },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "typebox": "1.3.27"
+  }
+}
