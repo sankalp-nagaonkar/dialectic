@@ -1,6 +1,8 @@
 """Exercise login routing without resolving or printing any real credentials."""
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import launch
@@ -50,3 +52,36 @@ class Launcher(unittest.TestCase):
         run.assert_called_once()
         self.assertEqual(os.environ['DIALECTIC_RESEARCH'], '0')
         self.assertEqual(execute.call_args.args[1][-4:], ['--host', '127.0.0.1', '--port', '8765'])
+
+
+class Setup(unittest.TestCase):
+    def setUp(self):
+        env = patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.settings = Path(folder.name)/'settings.json'
+        paths = patch('launch.SETTINGS', self.settings)
+        paths.start()
+        self.addCleanup(paths.stop)
+        model = patch('launch.MODEL', launch.MODEL)
+        model.start()
+        self.addCleanup(model.stop)
+
+    @patch('launch.webbrowser.open')
+    @patch('launch.subprocess.run')
+    def test_claude_choice_opens_key_page_and_saves_only_the_choice(self, run, browser):
+        run.return_value.returncode = 0
+        with patch('launch.sys.stdin.isatty', return_value=True), patch('builtins.input', side_effect=['2', 'n']), patch('builtins.print'):
+            self.assertFalse(launch.setup())
+        browser.assert_called_once()
+        self.assertEqual(run.call_args_list[0].args[0], [launch.PI, 'auth', 'login', 'anthropic'])
+        saved = launch.json.loads(self.settings.read_text())
+        self.assertEqual(saved, {'model': 'anthropic/claude-opus-5-5', 'research': False})
+        self.assertEqual(os.environ['DIALECTIC_MODEL'], 'anthropic/claude-opus-5-5')
+
+    def test_setup_needs_a_terminal(self):
+        with patch('launch.sys.stdin.isatty', return_value=False):
+            with self.assertRaises(SystemExit):
+                launch.setup()

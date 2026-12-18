@@ -4,7 +4,7 @@ set -eu
 umask 077
 cd "$(dirname "$0")"
 case "${1:-}" in
-  -h|--help) echo 'Usage: ./Dialectic.command [--research | --no-research] [--login] [--headless] [--check]'; exit 0 ;;
+  -h|--help) echo 'Usage: ./Dialectic.command [--setup] [--research | --no-research] [--login] [--headless] [--check]'; exit 0 ;;
 esac
 
 node=v24.24.0

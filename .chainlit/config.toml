@@ -7,8 +7,12 @@ edit_message = false
 enabled = false
 [UI]
 name = "Dialectic"
+description = "The pursuit of truth through the exchange of opposing ideas."
+default_theme = "light"
 default_sidebar_state = "closed"
-layout = "wide"
+layout = "default"
 cot = "hidden"
+custom_css = "/public/dialectic.css"
+custom_js = "/public/dialectic.js"
 [meta]
 generated_by = "2.12.0"

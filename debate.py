@@ -9,7 +9,20 @@ PI = HERE/'node_modules/.bin/pi'
 ARCHIVES = Path.home()/'.dialectic'/'runs'
 RESEARCH = os.environ.get('DIALECTIC_RESEARCH') == '1'
 EX, RE, WR = 'Explorer', 'Researcher', 'Decision Writer'
-MODEL = os.environ.get('DIALECTIC_MODEL', 'openai-codex/gpt-6.2-astra')
+SETTINGS = Path.home()/'.dialectic'/'settings.json'
+DEFAULT_MODEL = 'openai-codex/gpt-6.2-astra'
+
+
+def saved_settings(path=SETTINGS):
+    """Choices from the first-run setup. Never holds credentials; Pi and Parallel keep those."""
+    try:
+        data = json.loads(path.read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+MODEL = os.environ.get('DIALECTIC_MODEL') or saved_settings().get('model') or DEFAULT_MODEL
 MAX_ROUNDS = 1000
 
 def round_target(value, minimum=1):

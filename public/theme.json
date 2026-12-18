@@ -1,0 +1,52 @@
+{
+  "variables": {
+    "light": {
+      "--background": "43 45% 97%",
+      "--foreground": "240 5% 8%",
+      "--card": "0 0% 100%",
+      "--card-foreground": "240 5% 8%",
+      "--popover": "0 0% 100%",
+      "--popover-foreground": "240 5% 8%",
+      "--primary": "228 100% 56%",
+      "--primary-foreground": "0 0% 100%",
+      "--secondary": "43 30% 93%",
+      "--secondary-foreground": "240 5% 8%",
+      "--muted": "43 30% 93%",
+      "--muted-foreground": "42 4% 44%",
+      "--accent": "43 30% 94%",
+      "--accent-foreground": "240 5% 8%",
+      "--border": "41 22% 87%",
+      "--input": "41 22% 84%",
+      "--ring": "228 100% 56%",
+      "--sidebar-background": "43 40% 96%",
+      "--sidebar-foreground": "240 5% 8%",
+      "--sidebar-border": "41 22% 87%",
+      "--sidebar-accent": "43 30% 93%",
+      "--sidebar-accent-foreground": "240 5% 8%"
+    },
+    "dark": {
+      "--background": "43 45% 97%",
+      "--foreground": "240 5% 8%",
+      "--card": "0 0% 100%",
+      "--card-foreground": "240 5% 8%",
+      "--popover": "0 0% 100%",
+      "--popover-foreground": "240 5% 8%",
+      "--primary": "228 100% 56%",
+      "--primary-foreground": "0 0% 100%",
+      "--secondary": "43 30% 93%",
+      "--secondary-foreground": "240 5% 8%",
+      "--muted": "43 30% 93%",
+      "--muted-foreground": "42 4% 44%",
+      "--accent": "43 30% 94%",
+      "--accent-foreground": "240 5% 8%",
+      "--border": "41 22% 87%",
+      "--input": "41 22% 84%",
+      "--ring": "228 100% 56%",
+      "--sidebar-background": "43 40% 96%",
+      "--sidebar-foreground": "240 5% 8%",
+      "--sidebar-border": "41 22% 87%",
+      "--sidebar-accent": "43 30% 93%",
+      "--sidebar-accent-foreground": "240 5% 8%"
+    }
+  }
+}
